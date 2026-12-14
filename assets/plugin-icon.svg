@@ -1,0 +1,17 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M12.6 16.55L22.5 11.05" stroke="url(#dsh-share-plus-edge)" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M12.6 19.45L22.5 24.95" stroke="url(#dsh-share-plus-edge)" stroke-width="2.4" stroke-linecap="round" />
+  <circle cx="9.5" cy="18" r="4" fill="url(#dsh-share-plus-node)" />
+  <circle cx="26" cy="9.5" r="4" fill="url(#dsh-share-plus-node)" />
+  <circle cx="26" cy="26.5" r="4" fill="url(#dsh-share-plus-node)" />
+  <defs>
+    <linearGradient id="dsh-share-plus-node" x1="5.5" y1="5.5" x2="30" y2="30.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7AB8F2" />
+      <stop offset="1" stop-color="#4A65E8" />
+    </linearGradient>
+    <linearGradient id="dsh-share-plus-edge" x1="12" y1="11" x2="23" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#67C7FE" />
+      <stop offset="1" stop-color="#3F77D8" />
+    </linearGradient>
+  </defs>
+</svg>

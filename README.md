@@ -375,10 +375,16 @@ Forked from [`zljr/dsh-share`](https://github.com/zljr/dsh-share) by zljr, MIT l
 ## Display metadata
 
 The package ships `locale/en.json` and `locale/zh.json` with a `meta` object
-(`title`, `description`). The harness reads `locale/en.json` as the anchor and
-resolves each file through the package's `"./locale/*.json"` export, so the
-Plugins page shows a translated title and description instead of the raw
+(`title`, `description`, `detail`). The harness reads `locale/en.json` as the
+anchor and resolves each file through the package's `"./locale/*.json"` export,
+so the Plugins page shows a translated title and description instead of the raw
 package name.
+
+The manifest also declares `icon` (`./assets/plugin-icon.svg`), which the
+harness shows in the Plugins list row, the plugin detail header and the
+component row. Each locale's `meta.detail` points at the README
+(`README.md` for English, `README_CN.md` for Chinese), and the plugin detail
+page renders that Markdown document under the plugin's title.
 
 ## License
 

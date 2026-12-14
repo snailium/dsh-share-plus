@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.4] - 2026-12-14
+
+### Added
+
+- **An icon and a localized README on the plugin detail page.** The manifest
+  now declares `icon` (`./assets/plugin-icon.svg`, a 36×36 share-nodes glyph in
+  the harness palette), shipped in `files`, so the Plugins list row, the detail
+  header and the component row show the plugin's own artwork instead of the
+  generic fallback. Each locale's `meta.detail` points at the matching README
+  (`README.md` / `README_CN.md`), so the detail page renders the document in
+  the reader's language. `tests/meta.test.mjs` pins the icon contract (path,
+  256 KiB bound, self-containment, `files` reachability) and the detail paths.
+
 ## [0.5.3] - 2026-12-14
 
 ### Fixed

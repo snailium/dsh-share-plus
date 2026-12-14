@@ -1,6 +1,6 @@
 {
   "name": "dsh-share-plus",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Session share plugin for DeepSeek Harness: share a frozen, redacted transcript snapshot as a readable web page over LAN or a public domain.",
   "author": "gwang",
   "contributors": [
@@ -24,6 +24,7 @@
   },
   "files": [
     "lib",
+    "assets/plugin-icon.svg",
     "locale",
     "cordis.patch.yml",
     "README.md",
@@ -34,7 +35,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && npm run typecheck && node tests/host.test.mjs && node tests/mounts.test.mjs && node tests/boot.test.mjs && node tests/client.test.mjs && node tests/vocabulary.test.mjs",
+    "test": "npm run build && npm run typecheck && node tests/host.test.mjs && node tests/mounts.test.mjs && node tests/boot.test.mjs && node tests/client.test.mjs && node tests/vocabulary.test.mjs && node tests/meta.test.mjs",
     "prepublishOnly": "npm run build"
   },
   "dsh": {
@@ -81,5 +82,6 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^7.0.2"
-  }
+  },
+  "icon": "./assets/plugin-icon.svg"
 }

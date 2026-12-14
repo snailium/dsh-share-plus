@@ -366,9 +366,15 @@ fork 自 zljr 的 [`zljr/dsh-share`](https://github.com/zljr/dsh-share)，MIT �
 
 ## 显示信息
 
-包内附带 `locale/en.json` 与 `locale/zh.json`，其中 `meta` 对象提供 `title` 与
-`description`。harness 以 `locale/en.json` 为基准，并通过包的 `"./locale/*.json"`
-导出解析各语言文件，因此插件页面会显示翻译后的标题与描述，而不是原始包名。
+包内附带 `locale/en.json` 与 `locale/zh.json`，其中 `meta` 对象提供 `title`、
+`description` 与 `detail`。harness 以 `locale/en.json` 为基准，并通过包的
+`"./locale/*.json"` 导出解析各语言文件，因此插件页面会显示翻译后的标题与描述，
+而不是原始包名。
+
+包的 manifest 还声明了 `icon`（`./assets/plugin-icon.svg`），harness 会在插件列表行、
+插件详情页头部与组件行显示该图标。各语言的 `meta.detail` 指向对应的 README
+（英文为 `README.md`，中文为 `README_CN.md`），插件详情页会在标题下渲染该 Markdown
+文档。
 
 ## 许可
 
