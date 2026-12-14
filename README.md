@@ -264,8 +264,16 @@ instead of quietly showing a short conversation.
 
 A harness release may add event types without bumping the format version, so
 the plugin recognises the **union** of every vocabulary it has supported
-(`tests/vocabulary.test.mjs` pins them). Supported harness generations:
-`0.2.0-rc.2` (59 event types) and `0.2.1-rc.2` (62), both format v4.
+(`tests/vocabulary.test.mjs` pins them). Verified harness generations, all
+format v4:
+
+| harness | event types | note |
+|---|---|---|
+| `0.2.0-rc.2` | 59 | |
+| `0.2.1-rc.2` | 62 | added `job/registered`, `job/settled`, `working-directory/change` |
+| `0.2.1-rc.3` – `0.2.1-rc.5` | 62 | vocabulary unchanged |
+| `0.2.2-rc.1` | 62 | vocabulary unchanged |
+| `0.3.0-rc.1` | 65 | added `action-cards/decision`, `team/mode`, `workspace-root/change`; RPC fence adapted (`admit()` replaces `requestRejection()`) |
 
 ### Public links
 

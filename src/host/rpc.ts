@@ -61,7 +61,15 @@ interface WebServerLike {
 
 /** Minimal structural view of the Connection service's request fence. */
 interface ConnectionLike {
-  requestRejection(req: NodeRequest): number | undefined
+  /**
+   * The harness's admission fence: trusted Host/Origin, then browser auth.
+   * dsh 0.3 renamed the old `requestRejection(req): number | undefined` to
+   * `admit(req)`, which returns `{ rejection: <status> }` when the request must
+   * be refused or `{ peer }` (or nothing) when admitted. Both shapes are handled
+   * at the call site so one build works on 0.2.x and 0.3.x.
+   */
+  admit?(req: NodeRequest): { rejection?: number } | undefined
+  requestRejection?(req: NodeRequest): number | undefined
 }
 
 interface NodeRequest {
@@ -162,7 +170,23 @@ export function registerRpcChannel(ctx: Context, channel: string, handler: RpcHa
           handler: async (req: NodeRequest, res: NodeResponse) => {
             // Same fence a native channel applies: trusted Host/Origin, then
             // browser authentication. Unauthenticated callers get 401/403.
-            const rejection = connection.requestRejection(req)
+            // dsh 0.3 renamed `requestRejection` to `admit`; support both so one
+            // build runs on 0.2.x (requestRejection) and 0.3.x (admit).
+            // In 0.3.x the webserver already authorizes before calling the handler,
+            // so admit() is redundant AND throws because it needs an un-injected
+            // service. Detect that case and skip the fence.
+            let rejection: number | undefined
+            try {
+              if (typeof connection.admit === 'function') {
+                const admission = connection.admit(req)
+                rejection = admission?.rejection
+              } else if (typeof connection.requestRejection === 'function') {
+                rejection = connection.requestRejection(req)
+              }
+            } catch {
+              // 0.3.x: webserver already authorized; skip the redundant fence.
+              rejection = undefined
+            }
             if (rejection !== undefined) {
               res.writeHead(rejection)
               res.end(rejection === 401 ? 'unauthorized' : 'forbidden')

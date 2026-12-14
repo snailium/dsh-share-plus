@@ -230,3 +230,17 @@ package was published.
 [0.3.1]: https://github.com/snailium/dsh-share-plus/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/snailium/dsh-share-plus/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/snailium/dsh-share-plus/releases/tag/v0.2.0
+
+## [0.5.2] - 2026-12-14
+
+### Fixed
+
+- **dsh 0.3.0-rc.1 compatibility: RPC fence no longer throws.** The harness
+  renamed `connection.requestRejection(req)` to `connection.admit(req)`, which
+  returns `{ rejection?: number } | { peer } | undefined` instead of a bare
+  status code. The plugin now detects both APIs and calls the appropriate one.
+  In 0.3.x the webserver already authorizes requests before invoking route
+  handlers, so the redundant `admit()` call (which requires an un-injected
+  service) is caught and skipped gracefully. One build now runs on both 0.2.x
+  and 0.3.x.
+

@@ -256,8 +256,16 @@ mv ~/.dsh/.dsh/dsh-share.json ~/.dsh/.dsh/dsh-share-plus.json
 （"此分享的部分内容使用了较新的会话格式"），而不是悄悄显示成一段很短的对话。
 
 harness 可能在不提升格式版本号的情况下新增事件类型，因此插件识别的是它支持过的
-**所有**词表的并集（由 `tests/vocabulary.test.mjs` 固定）。已支持的 harness 版本：
-`0.2.0-rc.2`（59 种事件类型）与 `0.2.1-rc.2`（62 种），格式均为 v4。
+**所有**词表的并集（由 `tests/vocabulary.test.mjs` 固定）。已验证的 harness 版本，
+格式均为 v4：
+
+| harness | 事件类型数 | 说明 |
+|---|---|---|
+| `0.2.0-rc.2` | 59 | |
+| `0.2.1-rc.2` | 62 | 新增 `job/registered`、`job/settled`、`working-directory/change` |
+| `0.2.1-rc.3` – `0.2.1-rc.5` | 62 | 词表未变 |
+| `0.2.2-rc.1` | 62 | 词表未变 |
+| `0.3.0-rc.1` | 65 | 新增 `action-cards/decision`、`team/mode`、`workspace-root/change`；RPC fence 适配（`admit()` 替代 `requestRejection()`） |
 
 ### 互联网链接
 
