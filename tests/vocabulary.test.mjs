@@ -15,7 +15,7 @@
  * than never warning at all.
  *
  * A harness release may ADD event types without bumping the format version
- * (0.2.0-rc.2 had 59, 0.2.1-rc.2 has 62 — both format v4). The plugin must
+ * (0.2.0-rc.2 had 59, 0.2.1-rc.2 has 62, 0.3.0-rc.1 has 65 — all format v4). The plugin must
  * therefore recognise the union of every vocabulary it has ever supported: a
  * share created on an older harness still has to be readable on a newer one.
  *
@@ -26,9 +26,10 @@
  *   3. the format version we declare must match the harness's.
  *
  * The reference vocabularies below are transcribed from the harness's
- * `KNOWN_SESSION_EVENT_TYPES` — 0.2.0-rc.2 (59) and 0.2.1-rc.2 (62). When a
- * harness release adds a type, add it to the newest reference here AND to
- * `KNOWN_IGNORED_EVENT_TYPES`; the test then fails until both agree.
+ * `KNOWN_SESSION_EVENT_TYPES` — 0.2.0-rc.2 (59), 0.2.1-rc.2 (62) and
+ * 0.3.0-rc.1 (65). When a harness release adds a type, add it to the newest
+ * reference here AND to `KNOWN_IGNORED_EVENT_TYPES`; the test then fails until
+ * both agree.
  */
 
 import assert from 'node:assert/strict'
@@ -89,6 +90,29 @@ const KNOWN_VOCABULARIES = [
       'tool/call', 'tool/ptc-dispatch', 'tool/ptc-dispatch-start', 'tool/result',
       'turn/end', 'turn/start', 'user/message', 'web/deepseek-search-llm-request',
       'working-directory/change', 'workspace/changes',
+    ],
+  },
+  {
+    harness: '0.3.0-rc.1',
+    formatVersion: 4,
+    types: [
+      'action-cards/decision', 'agent-preset/selected', 'agent/inbox/spliced', 'approval/asked',
+      'approval/decided', 'approval/policy', 'assistant/attempt', 'assistant/message',
+      'command/done', 'command/run', 'compaction/end', 'compaction/prune',
+      'compaction/start', 'compaction/summary', 'deliverables/presented', 'developer/message',
+      'feedback/message-delete', 'feedback/message-put', 'feedback/record', 'goal/change',
+      'hook/invoked', 'hook/result', 'image/offload', 'job/registered',
+      'job/settled', 'llm/retry', 'llm/retry-started', 'model/selection',
+      'permission/preset', 'plan/mode', 'request/context', 'request/header',
+      'sandbox/mode', 'schedule/change', 'session-log-deepseek/delivery-accepted', 'session/end-seed',
+      'session/title', 'session/title-llm-request', 'step/end', 'step/start',
+      'subagent/catalog', 'subagent/descriptor', 'subagent/model-selection-policy', 'system/message',
+      'team/member', 'team/message/delivered', 'team/message/queued', 'team/mode',
+      'team/task', 'todo/write', 'tool-workflow/agent-end', 'tool-workflow/agent-start',
+      'tool-workflow/run-end', 'tool-workflow/run-start', 'tool/call', 'tool/ptc-dispatch',
+      'tool/ptc-dispatch-start', 'tool/result', 'turn/end', 'turn/start',
+      'user/message', 'web/deepseek-search-llm-request', 'working-directory/change', 'workspace-root/change',
+      'workspace/changes',
     ],
   },
 ]

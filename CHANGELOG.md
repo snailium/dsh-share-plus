@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-14
+
+### Fixed
+
+- **The dsh 0.3.0-rc.1 event vocabulary is now recognised.** 0.3.0-rc.1 keeps
+  session format 4 but adds three event types — `action-cards/decision`,
+  `team/mode` and `workspace-root/change` — which the plugin did not know. A
+  share taken from a 0.3.0 session would have shown the misleading "此分享的
+  部分内容使用了较新的会话格式" banner on an ordinary conversation. The ignored
+  set now carries all 65 format-4 types (4 rendered + 61 ignored), and
+  `tests/vocabulary.test.mjs` pins the 0.3.0-rc.1 vocabulary alongside the two
+  0.2.x generations, so the next addition fails the suite instead of the page.
+
+## [0.5.2] - 2026-12-14
+
+### Fixed
+
+- **dsh 0.3.0-rc.1 compatibility: RPC fence no longer throws.** The harness
+  renamed `connection.requestRejection(req)` to `connection.admit(req)`, which
+  returns `{ rejection?: number } | { peer } | undefined` instead of a bare
+  status code. The plugin now detects both APIs and calls the appropriate one.
+  In 0.3.x the webserver already authorizes requests before invoking route
+  handlers, so the redundant `admit()` call (which requires an un-injected
+  service) is caught and skipped gracefully. One build now runs on both 0.2.x
+  and 0.3.x.
+
 ## [0.5.1] - 2026-10-23
 
 ### Fixed
@@ -230,17 +256,3 @@ package was published.
 [0.3.1]: https://github.com/snailium/dsh-share-plus/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/snailium/dsh-share-plus/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/snailium/dsh-share-plus/releases/tag/v0.2.0
-
-## [0.5.2] - 2026-12-14
-
-### Fixed
-
-- **dsh 0.3.0-rc.1 compatibility: RPC fence no longer throws.** The harness
-  renamed `connection.requestRejection(req)` to `connection.admit(req)`, which
-  returns `{ rejection?: number } | { peer } | undefined` instead of a bare
-  status code. The plugin now detects both APIs and calls the appropriate one.
-  In 0.3.x the webserver already authorizes requests before invoking route
-  handlers, so the redundant `admit()` call (which requires an un-injected
-  service) is caught and skipped gracefully. One build now runs on both 0.2.x
-  and 0.3.x.
-

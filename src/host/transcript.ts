@@ -133,13 +133,14 @@ const RENDERED_EVENT_TYPES = new Set([
  * event type absent from BOTH this set and {@link RENDERED_EVENT_TYPES} is
  * evidence the record was written by a format this build does not know.
  *
- * Sourced from the harness's `KNOWN_SESSION_EVENT_TYPES` (62 entries, format 4)
+ * Sourced from the harness's `KNOWN_SESSION_EVENT_TYPES` (65 entries, format 4)
  * minus the rendered four. The list is verified against the installed harness
  * by `tests/vocabulary.test.mjs`, so a harness release that adds an event type
  * fails the suite instead of making every share page cry wolf.
  */
 const KNOWN_IGNORED_EVENT_TYPES = new Set([
-  'agent-preset/selected', 'agent/inbox/spliced', 'approval/asked', 'approval/decided',
+  'action-cards/decision', 'agent-preset/selected', 'agent/inbox/spliced', 'approval/asked',
+  'approval/decided',
   'approval/policy', 'assistant/attempt', 'command/done', 'command/run', 'compaction/end',
   'compaction/prune', 'compaction/start', 'compaction/summary', 'deliverables/presented',
   'developer/message', 'feedback/message-delete', 'feedback/message-put', 'feedback/record',
@@ -150,10 +151,10 @@ const KNOWN_IGNORED_EVENT_TYPES = new Set([
   'session/end-seed', 'session/title', 'session/title-llm-request', 'step/end', 'step/start',
   'subagent/catalog', 'subagent/descriptor', 'subagent/model-selection-policy',
   'system/message', 'team/member', 'team/message/delivered', 'team/message/queued',
-  'team/task', 'todo/write', 'tool-workflow/agent-end', 'tool-workflow/agent-start',
+  'team/mode', 'team/task', 'todo/write', 'tool-workflow/agent-end', 'tool-workflow/agent-start',
   'tool-workflow/run-end', 'tool-workflow/run-start', 'tool/ptc-dispatch',
   'tool/ptc-dispatch-start', 'turn/end', 'turn/start', 'web/deepseek-search-llm-request',
-  'working-directory/change', 'workspace/changes',
+  'working-directory/change', 'workspace-root/change', 'workspace/changes',
 ])
 
 export function foldTranscript(events: readonly SessionEvent[], opts?: FoldOptions): FoldResult {
